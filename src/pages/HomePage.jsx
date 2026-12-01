@@ -54,9 +54,9 @@ const projects = [
     logo: '/images/projects/shree_kunj_bihari_enclave.png',
     location: 'Vrindavan, UP',
     highlight: true,
-    startingPrice: '₹3.76 Lakhs',
-    bookingAmt: '₹37,625 (10%)',
-    emi: '₹5,644/month',
+    startingPrice: '₹4.01 Lakhs',
+    bookingAmt: '₹40,125 (10%)',
+    emi: '₹6,019/month',
     emiMonths: 60,
     bookingPct: '10%',
     status: 'Best Seller',
@@ -67,11 +67,11 @@ const projects = [
     nameEn: 'Gokul Vatika',
     logo: '/images/projects/gokul_vatika.png',
     location: 'Mathura-Vrindavan Road',
-    startingPrice: '₹5.01 Lakhs',
-    bookingAmt: '₹1,75,438 (35%)',
-    emi: '₹13,576/month',
+    startingPrice: '₹6.26 Lakhs',
+    bookingAmt: '₹62,625 (10%)',
+    emi: '₹23,484/month',
     emiMonths: 24,
-    bookingPct: '35%',
+    bookingPct: '10%',
     status: 'Available'
   },
   {
@@ -81,10 +81,10 @@ const projects = [
     logo: '/images/projects/semri_vatika.png',
     location: 'Semri, Mathura',
     startingPrice: '₹7.76 Lakhs',
-    bookingAmt: '₹2,71,688 (35%)',
-    emi: '₹21,024/month',
+    bookingAmt: '₹1,16,438 (15%)',
+    emi: '₹27,492/month',
     emiMonths: 24,
-    bookingPct: '35%',
+    bookingPct: '15%',
     status: 'New Launch'
   },
   {
@@ -93,11 +93,11 @@ const projects = [
     nameEn: 'Jagannath Dham',
     logo: '/images/projects/jaganath_dham.png',
     location: 'Vrindavan Highway',
-    startingPrice: '₹4.01 Lakhs',
-    bookingAmt: '₹50,156 (12.5%)',
-    emi: '₹6,502/month',
+    startingPrice: '₹4.26 Lakhs',
+    bookingAmt: '₹42,625 (10%)',
+    emi: '₹7,104/month',
     emiMonths: 54,
-    bookingPct: '12.5%',
+    bookingPct: '10%',
     status: 'Available'
   },
   {
@@ -107,10 +107,10 @@ const projects = [
     logo: '/images/projects/brij_vatika.png',
     location: 'Braj Bhoomi, Vrindavan',
     startingPrice: '₹7.76 Lakhs',
-    bookingAmt: '₹2,71,688 (35%)',
-    emi: '₹12,615/month',
+    bookingAmt: '₹77,625 (10%)',
+    emi: '₹17,466/month',
     emiMonths: 40,
-    bookingPct: '35%',
+    bookingPct: '10%',
     status: 'Available'
   }
 ];

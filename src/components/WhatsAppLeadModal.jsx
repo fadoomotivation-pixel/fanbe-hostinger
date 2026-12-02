@@ -1,23 +1,23 @@
 // src/components/WhatsAppLeadModal.jsx
-// The lead form that stands in for every WhatsApp CTA on the site.
+// The lead form that every WhatsApp CTA on the site passes through.
 //
-// The visitor never gets sent to WhatsApp. They leave a number here and the
-// sales team reaches out — so this sheet is the end of the journey, not a
-// waypoint, and it has to say so plainly and then confirm that it worked.
+// It is a gate, not a dead end: submitting it opens the WhatsApp chat the
+// visitor was reaching for. So the copy promises the chat rather than a
+// callback, and the button says what pressing it does.
 //
 //   • Phone is focused the moment the sheet opens (numeric keypad on mobile).
 //   • Name is the only other field, and it is optional.
-//   • Submitting shows a confirmation; the CRM write and the notification
-//     email go out in the background and are never awaited.
+//   • Submitting opens WhatsApp on that same gesture; the CRM write and the
+//     notification email go out in the background and are never awaited.
 //
-// Closing (X, backdrop, Escape) cancels and stays on the page. Nothing here
-// leads anywhere except through the form.
+// Closing (X, backdrop, Escape) cancels and stays on the page. There is no
+// way to WhatsApp that does not go through this form.
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, ShieldCheck, X, CheckCircle2 } from 'lucide-react';
 import { toTenDigits, isValidIndianMobile } from '@/lib/whatsappLeadCapture';
 
-const WhatsAppLeadModal = ({ isOpen, onClose, onSubmit, project, knownVisitor }) => {
+const WhatsAppLeadModal = ({ isOpen, onClose, onSubmit, onOpenChat, project, knownVisitor }) => {
   const [name, setName]   = useState('');
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
@@ -44,10 +44,12 @@ const WhatsAppLeadModal = ({ isOpen, onClose, onSubmit, project, knownVisitor })
     return () => document.removeEventListener('keydown', onKey);
   }, [isOpen, onClose]);
 
-  // Close on its own once they have read the confirmation.
+  // Close on its own once they have read the confirmation. Long enough that
+  // someone whose popup was blocked can still reach the "WhatsApp खोलें"
+  // fallback button, which only exists on this screen.
   useEffect(() => {
     if (!sent) return;
-    const t = setTimeout(() => onClose?.(), 4000);
+    const t = setTimeout(() => onClose?.(), 15000);
     return () => clearTimeout(t);
   }, [sent, onClose]);
 
@@ -102,14 +104,14 @@ const WhatsAppLeadModal = ({ isOpen, onClose, onSubmit, project, knownVisitor })
                 </div>
                 <div>
                   <h2 id="wa-grab-title" className="text-xl font-extrabold leading-tight">
-                    {sent ? 'धन्यवाद!' : 'रेट लिस्ट व डिटेल पाएं'}
+                    {sent ? 'WhatsApp खुल रहा है…' : 'WhatsApp पर चैट करें'}
                   </h2>
                   <p className="text-white/90 text-sm">
                     {sent
                       ? 'आपकी जानकारी हमें मिल गई है'
                       : project
-                        ? `${project} — नंबर दें, हमारी टीम WhatsApp पर भेजेगी`
-                        : 'नंबर दें, हमारी टीम WhatsApp पर भेजेगी'}
+                        ? `${project} — नंबर डालें और चैट शुरू करें`
+                        : 'नंबर डालें और चैट शुरू करें'}
                   </p>
                 </div>
               </div>
@@ -126,11 +128,20 @@ const WhatsAppLeadModal = ({ isOpen, onClose, onSubmit, project, knownVisitor })
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-gray-900">
-                    हमारी टीम जल्द संपर्क करेगी
+                    चैट विंडो खुल रही है
                   </h3>
                   <p className="text-gray-500 text-sm mt-1 max-w-xs">
-                    रेट लिस्ट, प्लॉट डिटेल और पेमेंट प्लान आपके WhatsApp नंबर पर भेज दिए जाएंगे।
+                    अगर WhatsApp अपने आप न खुले तो नीचे दिए बटन पर टैप करें। हमारी टीम
+                    रेट लिस्ट, प्लॉट डिटेल और पेमेंट प्लान भी भेज देगी।
                   </p>
+                  <button
+                    type="button"
+                    onClick={onOpenChat}
+                    data-testid="wa-fallback"
+                    className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold shadow-lg shadow-[#25D366]/30 transition"
+                  >
+                    <MessageCircle size={20} fill="white" /> WhatsApp खोलें
+                  </button>
                 </div>
               </div>
             ) : (
@@ -188,12 +199,12 @@ const WhatsAppLeadModal = ({ isOpen, onClose, onSubmit, project, knownVisitor })
                 type="submit"
                 className="w-full h-14 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-white font-extrabold text-lg flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/30 transition-all"
               >
-                <MessageCircle size={22} fill="white" /> जानकारी भेजें
+                <MessageCircle size={22} fill="white" /> चैट शुरू करें
               </button>
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-500">
                 <ShieldCheck size={13} className="text-green-600 shrink-0" />
-                <span>आपका नंबर सुरक्षित है — सिर्फ प्रॉपर्टी की जानकारी के लिए</span>
+                <span>नंबर डालते ही WhatsApp चैट खुल जाएगी — आपका नंबर सुरक्षित है</span>
               </div>
             </form>
             )}

@@ -10,9 +10,12 @@
 //   1. a capture-phase document click listener, for <a href="…wa.me…">
 //   2. a patched window.open, for the imperative call sites
 //
-// The visitor is never sent to WhatsApp. They leave a number, the sales team
-// contacts them — so the intercepted CTA opens the form and that is the end
-// of it. No WhatsApp URL is ever navigated to, on any path.
+// The form is a gate, not a dead end. No CTA reaches WhatsApp until a number
+// has been left — there is no skip, and no browser trick around it — but once
+// the form is submitted the chat opens straight away, on the same gesture, so
+// the visitor still gets the conversation they asked for and we still get the
+// lead. The CRM write and the notification email go out via keepalive fetch
+// precisely so they survive the browser backgrounding the tab for WhatsApp.
 // ============================================================================
 
 import React, { createContext, useContext, useState, useRef, useEffect, useCallback } from 'react';
@@ -26,6 +29,7 @@ import {
   captureWhatsAppLead,
   flushLeadQueue,
   collectAttribution,
+  openWhatsAppChat,
 } from '@/lib/whatsappLeadCapture';
 
 // Where a wa.me URL is parked once it has been taken out of an href.
@@ -62,6 +66,10 @@ export const WhatsAppLeadProvider = ({ children }) => {
   // torn down and reinstalled on every navigation.
   const enabledRef = useRef(enabled);
   const projectRef = useRef('');
+  // The real window.open, kept aside before the patch below replaces it.
+  // Opening the chat through the patched one would be caught by our own
+  // interceptor and re-open the form in a loop.
+  const nativeOpenRef = useRef(null);
 
   useEffect(() => {
     enabledRef.current = enabled;
@@ -79,7 +87,8 @@ export const WhatsAppLeadProvider = ({ children }) => {
   // Returns true when the navigation was swallowed and the form was shown —
   // which, on the public site, is every WhatsApp URL. A returning visitor
   // gets the same form with their details already filled in, so they confirm
-  // rather than retype; nobody is passed through to WhatsApp.
+  // rather than retype. Nothing goes through to WhatsApp here; that happens
+  // on submit, in handleSubmit.
   const handleIntent = useCallback((url) => {
     if (!enabledRef.current || !isWhatsAppUrl(url)) return false;
     setPending({
@@ -164,12 +173,19 @@ export const WhatsAppLeadProvider = ({ children }) => {
   // Everything else opens as normal.
   useEffect(() => {
     const native = window.open.bind(window);
+    nativeOpenRef.current = native;
     window.open = (url, ...rest) => {
       if (handleIntent(url)) return null;
       return native(url, ...rest);
     };
     return () => { window.open = native; };
   }, [handleIntent]);
+
+  // The hand-off, also wired to the confirmation screen's fallback button for
+  // the case where the browser refused the popup.
+  const openChat = useCallback(() => {
+    openWhatsAppChat(pending?.message || '', nativeOpenRef.current || window.open);
+  }, [pending]);
 
   const handleSubmit = useCallback(({ name, phone }) => {
     const intent = pending;
@@ -178,9 +194,9 @@ export const WhatsAppLeadProvider = ({ children }) => {
     // Remembered so a later enquiry comes back pre-filled.
     saveVisitor({ name, phone });
 
-    // Fire and forget — deliberately NOT awaited, so the confirmation shows
-    // instantly. A failed write is queued and retried; the notification email
-    // goes out on its own path.
+    // Fire and forget — deliberately NOT awaited. A failed write is queued and
+    // retried; the notification email goes out on its own path. Both use
+    // keepalive, so switching to WhatsApp a moment from now does not kill them.
     captureWhatsAppLead({
       name,
       phone,
@@ -189,7 +205,13 @@ export const WhatsAppLeadProvider = ({ children }) => {
       source:  'WhatsApp',
       attribution: collectAttribution(),
     });
-  }, [pending]);
+
+    // Then hand over to WhatsApp. This must stay in the same synchronous block
+    // as the submit click: the moment we await anything the browser stops
+    // treating the open as user-initiated and blocks it as a popup. The chat
+    // text is whichever CTA they pressed, and the number is always ours.
+    openChat();
+  }, [pending, openChat]);
 
   const handleClose = useCallback(() => setPending(null), []);
 
@@ -205,6 +227,7 @@ export const WhatsAppLeadProvider = ({ children }) => {
         isOpen={!!pending}
         project={pending?.project}
         knownVisitor={pending?.visitor}
+        onOpenChat={openChat}
         onSubmit={handleSubmit}
         onClose={handleClose}
       />

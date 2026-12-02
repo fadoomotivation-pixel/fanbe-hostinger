@@ -30,6 +30,29 @@ const VISITOR_KEY = 'fanbe_wa_visitor';
 // Matches every WhatsApp deep-link shape used across the site.
 const WHATSAPP_URL_RE = /^https?:\/\/(?:api\.whatsapp\.com|(?:web\.|chat\.)?whatsapp\.com|wa\.me)\//i;
 
+// ── THE BUSINESS NUMBER ─────────────────────────────────────────────────────
+// Every CTA on the site already hardcodes this number, but a couple of call
+// sites build a numberless `wa.me/?text=…` link, and openLeadForm() has no
+// URL to read at all. So the hand-off never trusts the URL it intercepted:
+// it rebuilds the chat link around this one number.
+export const BUSINESS_WHATSAPP = '918076146988';
+
+// Note the manual encodeURIComponent rather than URLSearchParams: the latter
+// encodes a space as "+", which WhatsApp renders literally in the message box.
+export const whatsappChatUrl = (text = '') =>
+  `https://wa.me/${BUSINESS_WHATSAPP}` + (text ? `?text=${encodeURIComponent(text)}` : '');
+
+// Opens the chat on the gesture that submitted the form. window.open is tried
+// first so the site (and its confirmation) stays put; if the browser refuses
+// the popup it returns null, and only then do we navigate the tab itself.
+export const openWhatsAppChat = (text = '', open = window.open) => {
+  const url = whatsappChatUrl(text);
+  let win = null;
+  try { win = open(url, '_blank'); } catch { win = null; }
+  if (!win) window.location.href = url;
+  return url;
+};
+
 export const isWhatsAppUrl = (url) =>
   typeof url === 'string' && WHATSAPP_URL_RE.test(url.trim());
 

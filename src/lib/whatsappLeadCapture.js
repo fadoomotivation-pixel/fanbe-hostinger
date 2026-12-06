@@ -22,7 +22,6 @@
 //      logged as a repeat enquiry instead.
 // ============================================================================
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase';
 
 const QUEUE_KEY   = 'fanbe_wa_lead_queue';
 const VISITOR_KEY = 'fanbe_wa_visitor';
@@ -123,11 +122,12 @@ export const collectAttribution = () => {
   } catch { return {}; }
 };
 
-const buildNotes = ({ message, attribution = {}, repeat, label = 'WhatsApp enquiry', dedupeUnknown }) => {
+// The body of the note only. submit_website_lead adds the 🟢/🔁 marker and
+// the timestamp itself, off the server clock in IST — putting them here too
+// would print the heading twice, once per clock, and the visitor's phone
+// clock is not evidence of when the enquiry arrived.
+const buildNotes = ({ message, attribution = {} }) => {
   const lines = [];
-  lines.push(repeat
-    ? `🔁 Repeat ${label} from website — ${new Date().toLocaleString('en-IN')}`
-    : `🟢 ${label} from website — ${new Date().toLocaleString('en-IN')}`);
   if (message)              lines.push(`Message: "${message}"`);
   if (attribution.page)     lines.push(`Page: ${attribution.page}`);
   if (attribution.ref)      lines.push(`Ref: ${attribution.ref}`);
@@ -135,7 +135,6 @@ const buildNotes = ({ message, attribution = {}, repeat, label = 'WhatsApp enqui
     .filter(Boolean).join(' / ');
   if (utm)                  lines.push(`Campaign: ${utm}`);
   if (attribution.referrer) lines.push(`Referrer: ${attribution.referrer}`);
-  if (dedupeUnknown) lines.push('⚠️ Duplicate check could not run (network) — may repeat an existing lead.');
   return lines.join('\n');
 };
 
@@ -228,15 +227,27 @@ export const notifyLeadByEmail = async ({
 //   • a real timeout — supabase-js does not reject promptly when the network
 //     drops (it sat pending indefinitely in testing), so the queue-and-retry
 //     fallback never got a chance to run and the lead was silently lost.
+// ── WHERE LEADS GO ──────────────────────────────────────────────────────────
+// Not the project the rest of the site uses. admin.fanbegroup.com's "FANBE
+// Leads" page reads public.leads in its own Supabase project, so that is
+// where a website enquiry has to land to be seen. Overridable by env so the
+// destination can move without a code change; the key is a publishable one
+// that already ships in the admin portal's own browser bundle, so the
+// fallback is a default, not a secret.
+const LEADS_URL = import.meta.env.VITE_LEADS_SUPABASE_URL
+  || 'https://fnpslbqzftcohwjongkv.supabase.co';
+const LEADS_KEY = import.meta.env.VITE_LEADS_SUPABASE_KEY
+  || 'sb_publishable_JhV30q8maecFY3Z8mdfRBg_IBqQR2Ez';
+
 const restFetch = async (path, { method = 'GET', body, prefer, timeoutMs = 8000, keepalive = false } = {}) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    const res = await fetch(`${LEADS_URL}/rest/v1/${path}`, {
       method,
       headers: {
-        'apikey':        SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'apikey':        LEADS_KEY,
+        'Authorization': `Bearer ${LEADS_KEY}`,
         'Content-Type':  'application/json',
         ...(prefer ? { 'Prefer': prefer } : {}),
       },
@@ -260,45 +271,18 @@ const restFetch = async (path, { method = 'GET', body, prefer, timeoutMs = 8000,
   }
 };
 
-const insertLeadRow = (row) =>
-  restFetch('leads', { method: 'POST', body: row, prefer: 'return=minimal', timeoutMs: 10000, keepalive: true });
-
-// Existing lead → don't touch status, assignment or the telecaller's own
-// notes ordering; just prepend the fresh enquiry and bump updated_at so the
-// lead resurfaces at the top of "recently active".
-const appendRepeatEnquiry = (leadId, existingNotes, noteText) => {
-  const merged = [noteText, existingNotes].filter(Boolean).join('\n\n');
-  return restFetch(`leads?id=eq.${encodeURIComponent(leadId)}`, {
-    method: 'PATCH',
-    body: { notes: merged.slice(0, 8000), updated_at: new Date().toISOString() },
-    prefer: 'return=minimal',
+// The whole write, server-side. anon holds no privilege on public.leads in
+// the leads project — a direct insert comes back 42501 "permission denied for
+// table leads" — so capture goes through one SECURITY DEFINER function that
+// also does the duplicate check, which the browser can no longer do itself.
+// See supabase/migrations/20261206_fanbe_leads_website_capture.sql.
+const submitLeadRpc = (args) =>
+  restFetch('rpc/submit_website_lead', {
+    method: 'POST',
+    body: args,
+    timeoutMs: 10000,
     keepalive: true,
   });
-};
-
-// Returns the existing lead, null if there is none, or undefined when we
-// could not find out. Undefined deliberately falls through to an insert: a
-// slow lookup must never cost us the lead. There is no unique index on
-// leads.phone to catch a genuine repeat in that case, so the inserted row is
-// flagged in its notes instead — a duplicate the team can see and merge is
-// still far better than a lead we never captured.
-const findExistingLead = async (storedPhone) => {
-  const ten = toTenDigits(storedPhone);
-  // The table has been filled by several importers over time, so the same
-  // number may sit there in any of these shapes.
-  const variants = [...new Set([storedPhone, ten, `91${ten}`, `0${ten}`])].filter(Boolean);
-  const filter = `in.(${variants.join(',')})`;
-  try {
-    const rows = await restFetch(
-      `leads?select=id,notes&phone=${encodeURIComponent(filter)}&limit=1`,
-      { timeoutMs: 6000 }
-    );
-    return Array.isArray(rows) && rows.length ? rows[0] : null;
-  } catch (err) {
-    console.warn('[WA Lead] duplicate lookup unavailable, inserting anyway:', err && err.message);
-    return undefined;
-  }
-};
 
 /**
  * Capture a website enquiry as a CRM lead.
@@ -338,43 +322,28 @@ export const captureLead = async ({
   };
 
   try {
-    const existing = await findExistingLead(storedPhone);
-
-    if (existing) {
-      await appendRepeatEnquiry(
-        existing.id,
-        existing.notes,
-        buildNotes({ message, attribution: attr, repeat: true, label: noteLabel })
-      );
-      return { success: true, duplicate: true };
-    }
-
-    // existing === undefined means the lookup itself failed, not that the
-    // number is new. Record that on the row so a possible repeat is visible.
-    const dedupeUnknown = existing === undefined;
-    const now = new Date().toISOString();
-    await insertLeadRow({
-      // Both name columns are written because the CRM reads `full_name`
-      // while the original schema declares `name` NOT NULL.
-      name:              String(name || '').trim() || `${source} Enquiry`,
-      full_name:         String(name || '').trim() || `${source} Enquiry`,
-      phone:             storedPhone,
-      email:             email || '',
-      source,
-      status:            'Active',
-      final_status:      'FollowUp',
-      // Someone who reached out themselves is warmer than an imported row.
-      interest_level:    interestLevel,
-      notes:             buildNotes({ message, attribution: attr, label: noteLabel, dedupeUnknown }),
-      site_visit_status: 'not_planned',
-      project:           project || null,
-      created_at:        now,
-      updated_at:        now,
+    // The 🟢/🔁 marker and the IST timestamp are added server-side, so what
+    // goes up is just the enquiry itself.
+    const result = await submitLeadRpc({
+      p_phone:          storedPhone,
+      p_name:           String(name || '').trim(),
+      p_email:          email || '',
+      p_project:        project || null,
+      p_source:         source === 'WhatsApp' ? 'WhatsApp' : 'Website',
+      p_interest_level: interestLevel,
+      p_label:          noteLabel,
+      p_details:        buildNotes({ message, attribution: attr, label: noteLabel }),
     });
 
-    return { success: true };
+    // The function reports a bad number rather than throwing. Queueing that
+    // would retry it forever, so it is dropped — the email still went out.
+    if (result && result.ok === false) {
+      console.warn('[WA Lead] rejected by server:', result.error);
+      return { success: false, error: result.error };
+    }
+
+    return { success: true, duplicate: !!(result && result.duplicate) };
   } catch (err) {
-    if (err && err.isDuplicate) return { success: true, duplicate: true };
     console.warn('[WA Lead] capture failed, queueing for retry:', err && err.message);
     if (!_fromQueue) enqueueLead(payload);
     return { success: false, queued: !_fromQueue, error: err && err.message };

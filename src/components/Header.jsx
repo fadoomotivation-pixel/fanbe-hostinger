@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BROKER_PORTAL_URL } from '@/lib/brokerPortalUrl';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -188,12 +189,14 @@ const Header = ({ onBookSiteVisit }) => {
             >
               Book Site Visit
             </Button>
-            <Link
-              to="/crm/login"
+            <a
+              href={BROKER_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-gray-300 hover:text-white text-sm font-medium transition-colors duration-300 hover:underline"
             >
-              Admin Login
-            </Link>
+              Broker Login
+            </a>
           </div>
 
           {/* Mobile Hamburger */}
@@ -303,13 +306,15 @@ const Header = ({ onBookSiteVisit }) => {
                     Book Site Visit
                   </Button>
                 </div>
-                <Link
-                  to="/crm/login"
+                <a
+                  href={BROKER_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-base font-medium px-4 py-3 rounded-lg transition-colors text-gray-300 hover:bg-white/5"
                 >
-                  Admin Login
-                </Link>
+                  Broker Login
+                </a>
               </div>
             </motion.div>
           )}

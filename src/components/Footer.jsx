@@ -1,4 +1,5 @@
 import React from 'react';
+import { BROKER_PORTAL_URL } from '@/lib/brokerPortalUrl';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { useWhatsApp } from '@/lib/useWhatsApp';
@@ -118,13 +119,15 @@ const Footer = () => {
               >
                 Admin Portal
               </Link>
-              <Link 
-                to="/broker/login"
+              <a
+                href={BROKER_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-[#D4AF37] text-[#0F3A5F] px-5 py-3 rounded-xl font-bold text-sm shadow-md transition-all duration-300 
                            hover:bg-white hover:text-[#0F3A5F] hover:shadow-xl transform hover:-translate-y-1 inline-flex items-center justify-center"
               >
                 Broker Payout Login
-              </Link>
+              </a>
             </div>
           </div>
         </div>

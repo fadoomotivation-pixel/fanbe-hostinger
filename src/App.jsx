@@ -1,5 +1,6 @@
 // src/App.jsx
 import React, { useState, useEffect } from 'react';
+import { BROKER_PORTAL_URL } from '@/lib/brokerPortalUrl';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 import { AnimatePresence } from 'framer-motion';
@@ -17,7 +18,6 @@ import ProjectsListingPage from './pages/ProjectsListingPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import WhyInvestPage from './pages/WhyInvestPage';
 import ContactPage from './pages/ContactPage';
-import BrokerLoginPage from './pages/BrokerLoginPage';
 import BrokerRegisterPage from './pages/BrokerRegisterPage';
 import BrokerPayoutPortalPage from './pages/BrokerPayoutPortalPage';
 import KunjBihariLanding from './pages/KunjBihariLanding';
@@ -116,6 +116,23 @@ const SmartDashboard = () => {
 // ✅ Smart employee landing: always go to Call CRM
 const EmployeeLanding = () => {
   return <Navigate to="/crm/sales/crm" replace />;
+};
+
+// Hands a broker straight to the portal that can actually sign them in.
+// A full-page redirect, not <Navigate>: the portal is a different app on a
+// different host, so React Router cannot route to it.
+const BrokerPortalRedirect = () => {
+  useEffect(() => { window.location.replace(BROKER_PORTAL_URL); }, []);
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-[#0F3A5F] px-6 text-center">
+      <p className="text-white/80 text-sm">
+        Broker portal खुल रहा है…{' '}
+        <a href={BROKER_PORTAL_URL} className="underline font-semibold text-[#D4AF37]">
+          यहाँ टैप करें
+        </a>
+      </p>
+    </div>
+  );
 };
 
 const AppRoutes = ({ onBookSiteVisit }) => {
@@ -283,7 +300,12 @@ const AppRoutes = ({ onBookSiteVisit }) => {
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           <Route path="/why-invest" element={<WhyInvestPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/broker/login" element={<BrokerLoginPage />} />
+          {/* The site's own broker login authenticates against the paused
+              Fanbe-CRM project and accepts an email address only, so a broker
+              typing the ID on their card ("5048") could never get in. Brokers
+              go to the portal that works instead — including anyone holding
+              an old bookmark for this URL. */}
+          <Route path="/broker/login" element={<BrokerPortalRedirect />} />
           <Route path="/broker/register" element={<BrokerRegisterPage />} />
           <Route path="/broker/portal" element={
             <BrokerProtectedRoute>

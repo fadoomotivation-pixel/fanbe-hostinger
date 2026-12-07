@@ -46,7 +46,7 @@ const projects = [
     },
     amenities: ['Underground Electricity', 'Street Lights', 'Water Supply', 'Drainage System', 'Boundary Wall', 'Main Gate with Security', 'Children Play Area', 'Community Hall', 'Temple'],
     paymentPlans: [
-      { name: 'Standard Plan', downPayment: '10%', installments: '60 months interest-free', registryOn: '10% payment' }
+      { name: 'Standard Plan', downPayment: '10%', installments: '60 months interest-free', registryOn: '25% payment' }
     ],
     images: [
       'https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800',

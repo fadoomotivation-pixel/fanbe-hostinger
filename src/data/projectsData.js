@@ -49,7 +49,7 @@ export const projectsData = [
       'Electricity & Water Supply Available',
       'Gated Colony with Closed Boundary',
       '100% Clear Title & Immediate Mutation',
-      'Immediate Registry with 35% Payment',
+      'Immediate Registry with 25% Payment',
       '0% Interest EMI - 60 Months Payment Plan'
     ],
     
@@ -74,7 +74,7 @@ export const projectsData = [
     bookingPercentage: '10%',
     emiMonths: 60,
     emiInterest: '0%',
-    registryPayment: '35%',
+    registryPayment: '25%',
 
     pricing: [
       { size: 50, rate: 9975, total: 498750, booking: 49875, rest: 448875, emi: 7481 },

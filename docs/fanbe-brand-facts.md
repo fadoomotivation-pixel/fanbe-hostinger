@@ -106,7 +106,7 @@ here so nothing contradicts them by accident, and for the brokers' own use.
 
 | Project | Where | Rate | Booking | Tenure | Registry at |
 |---|---|---|---|---|---|
-| Shree Kunj Bihari Enclave | Kosi Kalan, Mathura | ₹9,975 | 10% * | 60 mo | 35% |
+| Shree Kunj Bihari Enclave | Kosi Kalan, Mathura | ₹9,975 | 10% * | 60 mo | **25%** |
 | Khatu Shyam Enclave | Khatu-Khachariawas Rd, Sikar | ₹7,525 | 10% * | 60 mo | 35% |
 | Shree Jagannath Dham | Kosi Kalan, Mathura | ₹8,525 | 10% * | 24 mo | 30% |
 | Brij Vatika (Block E) | Ajhai Rly Stn, Vrindavan Rd | ₹18,525 | 35% | 40 mo | 30% |
@@ -253,8 +253,8 @@ Checked each against the live site today.
 | WhatsApp link preview has no image | **Correct.** `fanbegroup.com/og-image.jpg` returns 422 — the file was never deployed. |
 | Project photos load from a dead Supabase project | **Correct.** The hero images point at a Supabase project that is **paused**, so they fail for everyone. The project logos were broken the same way and are **fixed as of today**. |
 | No Privacy or Terms pages | **Correct.** No `/privacy` or `/terms` route exists, while the contact form collects a phone number. Meta does require these for ads. |
-| Kunj Bihari registry 35% on site vs 25% in the WhatsApp ad | **Half correct.** The site says **35%** — verified. I cannot see the ad, so which is right is for the owner to say. |
-| Khatu tenure 60 months on site vs 48 in the PDF | **Mis-stated.** Khatu Shyam Enclave is **not in the deck at all**. The 48 months belongs to **Shree Balaji Enclave**, a differently-named entry. That is evidence for Q2, not a simple typo. |
+| Kunj Bihari registry 35% on site vs 25% in the WhatsApp ad | **Resolved 7 Dec 2026 — it is 25%.** Confirmed by Fanbe (Manisha). The site said 35% in six places; all corrected and live. |
+| Khatu tenure 60 months on site vs 48 in the PDF | **Resolved 7 Dec 2026 — it is 60 months.** Confirmed by Fanbe (Manisha); the site was already right. Note the deck does not list Khatu Shyam Enclave at all — its 48-month line belongs to **Shree Balaji Enclave**, which is still an open naming question (Q2). |
 | "12+" and "13+" years both appear | **Correct — and both are wrong.** 2012 to 2026 is 14 years. |
 | "Guaranteed value" and "+15% in 3 years" are risky | **Correct.** See section 5. |
 
@@ -262,12 +262,16 @@ Checked each against the live site today.
 
 ## 7. Open decisions for the owner
 
-1. Khatu Shyam Enclave or Shree Balaji Enclave — one name, one tenure. Blocks scene 8.
+1. Khatu Shyam Enclave or Shree Balaji Enclave — the **name** only; the
+   tenure is settled at 60 months. Blocks scene 8.
 2. Are 15,000+ families and 25+ projects defensible? Blocks scene 3.
 3. Is Brij Vatika Block ABCD live and should it go on the website? Blocks scene 7.
 4. Booking % for Kunj Bihari and Jagannath Dham — the deck is silent and the
    site says 10%.
-5. Kunj Bihari registry — 35% (site) or 25% (the ad)?
+5. ~~Kunj Bihari registry~~ — **answered: 25%.** Live on the site.
+6. Registry % for Khatu Shyam and Jagannath Dham: the two data files on the
+   site disagree (Khatu 35% vs 10%, Jagannath 30% vs 10%). Nothing is
+   rendered from the wrong one today, but one of each pair is wrong.
 
 Until each is answered, the fallbacks in the brief hold and the film can be
 cut without them.

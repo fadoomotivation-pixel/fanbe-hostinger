@@ -685,7 +685,7 @@ const KunjBihariLanding = () => {
               <div className="grid grid-cols-3 gap-2 mb-3">
                 {[
                   { v: 10, label: 'Booking',  sfx: '%' },
-                  { v: 35, label: 'Registry', sfx: '%' },
+                  { v: 25, label: 'Registry', sfx: '%' },
                   { v: 60, label: 'Mo EMI',   sfx: '' },
                 ].map(x => (
                   <div key={x.label} className="text-center py-3 bg-black/15 rounded-xl">
@@ -694,7 +694,7 @@ const KunjBihariLanding = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-center text-[10px] font-bold opacity-70">0% Interest · Immediate Registry with 35% payment</p>
+              <p className="text-center text-[10px] font-bold opacity-70">0% Interest · Immediate Registry with 25% payment</p>
             </div>
           </div>
         </Tilt3D>

@@ -64,7 +64,7 @@ const projects = [
     emiMonths: 60,
     bookingPct: '10%',
     status: 'bestseller', statusLabel: 'Best Seller', statusColor: 'bg-green-500',
-    highlights: ['Immediate Registry on 10%', 'Gated Community', '0% Interest EMI'],
+    highlights: ['Immediate Registry on 25%', 'Gated Community', '0% Interest EMI'],
     pricing: buildPricing(9975, 0.10, 60, [50, 100, 150, 200, 250, 300]),
   },
   {
@@ -124,7 +124,7 @@ const projects = [
     emiMonths: 40,
     bookingPct: '35%',
     status: 'available', statusLabel: 'Available', statusColor: 'bg-blue-500',
-    highlights: ['Registry on 35%', 'No Brokerage', 'Direct from Developer'],
+    highlights: ['Registry on 30%', 'No Brokerage', 'Direct from Developer'],
     pricing: buildPricing(18525, 0.35, 40, [50, 100, 150, 200, 250]),
   },
   {
@@ -486,7 +486,7 @@ const ProjectsListingPage = () => {
 
                         <p className="text-xs text-gray-500 flex items-center gap-1.5 mb-3">
                           <Shield className="w-3 h-3 text-[#D4AF37] flex-shrink-0" />
-                          Book at {p.bookingPct} · Instant Registry on booking
+                          Book at {p.bookingPct}
                         </p>
 
                         <div className="space-y-1.5 mb-5">

@@ -19,7 +19,9 @@ const getStartingEmi = (p) => {
   const total   = p.pricing.pricePerSqYdNum * 50;
   const booking = Math.round(total * (p.pricing.bookingPct || 0.10));
   const balance = total - booking;
-  return Math.ceil(balance / (p.pricing.emiMonths || 60));
+  // Math.round, matching the project cards and the pricing tables — a
+  // different rule here showed a ₹1 higher EMI for the very same plot.
+  return Math.round(balance / (p.pricing.emiMonths || 60));
 };
 
 const PRESET_SIZES = [50, 100, 150, 200, 250];
@@ -145,7 +147,7 @@ const EMICalculator = ({ defaultProjectId }) => {
     const totalCost = rate * sqyd;
     const booking   = Math.round(totalCost * bookingPct);
     const remaining = totalCost - booking;
-    const emi       = Math.ceil(remaining / emiMonths);
+    const emi       = Math.round(remaining / emiMonths);
     const futureValue = totalCost * Math.pow(1 + ROI_PCT, 3);
     const profit = futureValue - totalCost;
     return { totalCost, booking, remaining, emi, futureValue, profit };

@@ -26,7 +26,7 @@ export const projectsData = [
     title: 'Shree Kunj Bihari Enclave',
     subline: 'Your Gateway to Divine Living in Vrindavan',
     heroImage: 'https://mfgjzkaabyltscgrkhdz.supabase.co/storage/v1/object/public/project-images/projects/shree-kunj-bihari/hero.jpg',
-    logo: 'https://fanbegroup.com/logos/kunj-bihari-logo.png',
+    logo: '/images/projects/shree_kunj_bihari_enclave.png',
     overview: 'Experience premium living at Shree Kunj Bihari Enclave in Kosi Kalan, strategically located on NH2 near Mathura. This gated colony offers pollution-free environment, modern infrastructure, and flexible payment plans with 0% interest EMI. Perfect for residential plots and investment opportunities.',
     location: 'Kosi Kalan, Mathura, Uttar Pradesh',
     
@@ -73,7 +73,7 @@ export const projectsData = [
     emiMonths: 60,
     emiInterest: '0%',
     registryPayment: '35%',
-    
+
     pricing: [
       { size: 50, rate: 9975, total: 498750, booking: 49875, rest: 448875, emi: 7481 },
       { size: 55, rate: 9975, total: 548625, booking: 54862, rest: 493763, emi: 8229 },
@@ -85,7 +85,7 @@ export const projectsData = [
       { size: 200, rate: 9975, total: 1995000, booking: 199500, rest: 1795500, emi: 29925 },
       { size: 250, rate: 9975, total: 2493750, booking: 249375, rest: 2244375, emi: 37406 }
     ],
-    
+
     trustBadges: [
       { icon: 'BadgeCheck', text: '100% Clear Title' },
       { icon: 'FileCheck', text: 'Immediate Mutation' },
@@ -98,7 +98,7 @@ export const projectsData = [
     
     meta: {
       title: 'Shree Kunj Bihari Enclave - Plots in Kosi Kalan | Affordable Plots near Mathura NH2 | Fanbe Developers',
-      description: 'Buy residential plots in Kosi Kalan on EMI at ₹7,525/sq yard. Located on NH2 near Mathura with 0% interest, immediate registry. Fanbe Developers premium gated colony.',
+      description: 'Buy residential plots in Kosi Kalan on EMI at ₹8,025/sq yard. Located on NH2 near Mathura with 0% interest, immediate registry. Fanbe Developers premium gated colony.',
       keywords: 'Plots in Kosi Kalan, Land near Mathura NH2, Affordable plots in Mathura, Fanbe Developers projects, Residential plots on EMI in Kosi, Plots on National Highway, Gated colony Kosi Kalan'
     }
   },
@@ -107,7 +107,7 @@ export const projectsData = [
     title: 'Khatu Shyam Enclave',
     subline: 'Divine Plots near Sacred Khatu Shyam Ji Mandir',
     heroImage: 'https://mfgjzkaabyltscgrkhdz.supabase.co/storage/v1/object/public/project-images/projects/khatu-shyam-enclave/hero.jpg',
-    logo: 'https://fanbegroup.com/logos/khatu-shyam-logo.png',
+    logo: '/images/projects/khatu_shyam_enclave.png',
     overview: 'Experience spiritual living at Khatu Shyam Enclave - a premium gated society located on the holy Khatu-Khachariawas Road in Sikar, Rajasthan. With the divine presence of Khatu Shyam Mandir and the emerging Shekhawati Film City, this location offers both spiritual peace and high investment potential. Our society features a grand temple, green park, water fountain, and highway-facing commercial shops.',
     location: 'Khatu-Khachariawas Road, Sikar, Rajasthan',
     
@@ -230,7 +230,7 @@ export const projectsData = [
     title: 'Brij Vatika',
     subline: 'Own Your Piece of Holy Braj – Premium Plots in Vrindavan',
     heroImage: 'https://mfgjzkaabyltscgrkhdz.supabase.co/storage/v1/object/public/project-images/projects/brij-vatika/hero.jpg',
-    logo: 'https://fanbegroup.com/logos/brij-vatika-logo.png',
+    logo: '/images/projects/brij_vatika.png',
     overview: 'Experience premium living at Brij Vatika - a gated colony near holy Vrindavan. Located just 1 minute from NH2 and Ajhai Railway Station, and 5 minutes from the magnificent Golden Temple (Prem Mandir), this project offers 40-month EMI plan with 0% interest. Perfect for devotees and investors seeking proximity to Vrindavan\'s spiritual aura.',
     location: 'Near Ajhai Railway Station, Vrindavan Road, Mathura, UP',
     
@@ -312,7 +312,7 @@ export const projectsData = [
     title: 'Shree Jagannath Dham',
     subline: 'Affordable Gated Colony Plots in Kosi with Immediate Registry',
     heroImage: 'https://mfgjzkaabyltscgrkhdz.supabase.co/storage/v1/object/public/project-images/projects/jagannath-dham/hero.jpg',
-    logo: 'https://fanbegroup.com/logos/jagannath-dham-logo.png',
+    logo: '/images/projects/jaganath_dham.png',
     overview: 'Own your home at Shree Jagannath Dham! This gated colony offers immediate registry, instant possession, and affordable plots near Mathura. With 0% interest EMI and limited plots remaining, this is your opportunity to start building your future. All legal documents clear and ready for immediate mutation.',
     location: 'Kosi Kalan, Mathura, Uttar Pradesh',
     
@@ -368,7 +368,7 @@ export const projectsData = [
     emiMonths: 24,
     emiInterest: '0%',
     registryPayment: '30%',
-    
+
     pricing: [
       { size: 50, rate: 8525, total: 426250, booking: 42625, rest: 383625, emi: 15984 },
       { size: 55, rate: 8525, total: 468875, booking: 46888, rest: 421987, emi: 17583 },
@@ -403,7 +403,7 @@ export const projectsData = [
     title: 'Shree Gokul Vatika',
     subline: 'Professional Planning Meets World-Class Infrastructure',
     heroImage: 'https://mfgjzkaabyltscgrkhdz.supabase.co/storage/v1/object/public/project-images/projects/gokul-vatika/hero.jpg',
-    logo: 'https://fanbegroup.com/logos/gokul-vatika-logo.png',
+    logo: '/images/projects/gokul_vatika.png',
     overview: 'Experience the difference of professional township planning at Shree Gokul Vatika. Unlike ordinary colonies with narrow roads and no security, we offer 30ft wide blacktop roads, 24/7 CCTV surveillance, and complete infrastructure. Located strategically on NH2 near Mathura, this investment-grade gated community sets new standards for quality living. Every detail is professionally planned for your family\'s comfort and safety.',
     location: 'NH2, Near Mathura, Uttar Pradesh',
     
@@ -474,7 +474,7 @@ export const projectsData = [
     emiMonths: 36,
     emiInterest: '0%',
     registryPayment: '35%',
-    
+
     pricing: [
       { size: 50, rate: 15525, total: 776250, booking: 271688, rest: 504562, emi: 14016 },
       { size: 55, rate: 15525, total: 853875, booking: 298856, rest: 555019, emi: 15417 },
@@ -508,7 +508,7 @@ export const projectsData = [
     title: 'Maa Semri Vatika',
     subline: 'A World-Class Township for Your Family - Elite Living in Holy Braj',
     heroImage: 'https://mfgjzkaabyltscgrkhdz.supabase.co/storage/v1/object/public/project-images/projects/maa-semri-vatika/hero.jpg',
-    logo: 'https://fanbegroup.com/logos/maa-simri-vatika-logo.png',
+    logo: '/images/projects/semri_vatika.png',
     overview: 'Experience world-class township living at Maa Simri Vatika - the premium gated colony that redefines luxury in the holy land of Braj. Perfectly positioned at the center of Vrindavan, Mathura City, and Govardhan, this elite community offers grand entrance gates, lush green parks, and wide blacktop roads. With 24-month easy EMI and proximity to the sacred Maa Simri Mandir, this is where modern luxury meets spiritual peace.',
     location: 'Mathura-Govardhan Road, Near Maa Simri Mandir, UP',
     

@@ -14,8 +14,7 @@
 // has been left — there is no skip, and no browser trick around it — but once
 // the form is submitted the chat opens straight away, on the same gesture, so
 // the visitor still gets the conversation they asked for and we still get the
-// lead. The CRM write and the notification email go out via keepalive fetch
-// precisely so they survive the browser backgrounding the tab for WhatsApp.
+// lead.
 // ============================================================================
 
 import React, { createContext, useContext, useState, useRef, useEffect, useCallback } from 'react';
@@ -29,6 +28,7 @@ import {
   captureWhatsAppLead,
   flushLeadQueue,
   collectAttribution,
+  recordFirstTouch,
   openWhatsAppChat,
 } from '@/lib/whatsappLeadCapture';
 
@@ -68,7 +68,7 @@ export const WhatsAppLeadProvider = ({ children }) => {
   const projectRef = useRef('');
   // The real window.open, kept aside before the patch below replaces it.
   // Opening the chat through the patched one would be caught by our own
-  // interceptor and re-open the form in a loop.
+  // interceptor and reopen the form in a loop.
   const nativeOpenRef = useRef(null);
 
   useEffect(() => {
@@ -79,6 +79,10 @@ export const WhatsAppLeadProvider = ({ children }) => {
   // Anything stranded by an earlier failed write goes out now.
   useEffect(() => {
     flushLeadQueue();
+    // Must run on the landing page, before any internal navigation drops the
+    // campaign params from the URL — otherwise a lead submitted from /contact
+    // looks sourceless even when the visit started on a Facebook ad.
+    recordFirstTouch();
     const onOnline = () => flushLeadQueue();
     window.addEventListener('online', onOnline);
     return () => window.removeEventListener('online', onOnline);
@@ -87,8 +91,7 @@ export const WhatsAppLeadProvider = ({ children }) => {
   // Returns true when the navigation was swallowed and the form was shown —
   // which, on the public site, is every WhatsApp URL. A returning visitor
   // gets the same form with their details already filled in, so they confirm
-  // rather than retype. Nothing goes through to WhatsApp here; that happens
-  // on submit, in handleSubmit.
+  // rather than retype; nobody is passed through to WhatsApp.
   const handleIntent = useCallback((url) => {
     if (!enabledRef.current || !isWhatsAppUrl(url)) return false;
     setPending({
@@ -194,9 +197,9 @@ export const WhatsAppLeadProvider = ({ children }) => {
     // Remembered so a later enquiry comes back pre-filled.
     saveVisitor({ name, phone });
 
-    // Fire and forget — deliberately NOT awaited. A failed write is queued and
-    // retried; the notification email goes out on its own path. Both use
-    // keepalive, so switching to WhatsApp a moment from now does not kill them.
+    // Fire and forget — deliberately NOT awaited, so the confirmation shows
+    // instantly. A failed write is queued and retried; the notification email
+    // goes out on its own path.
     captureWhatsAppLead({
       name,
       phone,
@@ -206,10 +209,10 @@ export const WhatsAppLeadProvider = ({ children }) => {
       attribution: collectAttribution(),
     });
 
-    // Then hand over to WhatsApp. This must stay in the same synchronous block
-    // as the submit click: the moment we await anything the browser stops
-    // treating the open as user-initiated and blocks it as a popup. The chat
-    // text is whichever CTA they pressed, and the number is always ours.
+    // Then hand over to WhatsApp. This must stay in the same synchronous
+    // block as the submit click: the moment we await anything the browser
+    // stops treating the open as user-initiated and blocks it as a popup.
+    // The write above uses keepalive precisely so it survives the switch.
     openChat();
   }, [pending, openChat]);
 

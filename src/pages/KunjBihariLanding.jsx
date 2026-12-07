@@ -84,11 +84,11 @@ const TRUST = [
 ];
 
 const PLOTS = [
-  { size:  50, total:  376250, emi: 5644  },
-  { size:  80, total:  602000, emi: 9030  },
-  { size: 100, total:  752500, emi: 11287, popular: true },
-  { size: 150, total: 1128750, emi: 16931 },
-  { size: 250, total: 1881250, emi: 28219 },
+  { size:  50, total:  498750, emi: 7481  },
+  { size:  80, total:  798000, emi: 11970 },
+  { size: 100, total:  997500, emi: 14963, popular: true },
+  { size: 150, total: 1496250, emi: 22444 },
+  { size: 250, total: 2493750, emi: 37406 },
 ];
 
 const APPRECIATION = [
@@ -660,7 +660,6 @@ const KunjBihariLanding = () => {
 
               {/* Strike-through old price */}
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-sm font-bold opacity-50 line-through decoration-2">₹9,725</span>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-black/20 text-[#030509] tracking-wider">LIMITED INVENTORY</span>
               </div>
 
@@ -668,18 +667,18 @@ const KunjBihariLanding = () => {
               <div className="flex items-baseline gap-1 mb-1">
                 <span className="text-xs font-black opacity-80">₹</span>
                 <span className="text-6xl font-black tracking-tight tabular-nums">
-                  7,525
+                  9,975
                 </span>
               </div>
-              <p className="text-sm font-bold opacity-80 mb-5">per square yard · launch pricing</p>
+              <p className="text-sm font-bold opacity-80 mb-5">per square yard</p>
 
               {/* Entry plot */}
               <div className="p-3 rounded-2xl bg-black/15 mb-4">
                 <div className="text-[10px] font-bold uppercase tracking-wider opacity-70 mb-0.5">Smallest plot · 50 sq yd</div>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-2xl font-black tracking-tight">₹3.76L</span>
+                  <span className="text-2xl font-black tracking-tight">₹4.99L</span>
                   <span className="text-[11px] font-bold opacity-70">total</span>
-                  <span className="ml-auto text-[11px] font-bold">EMI ₹5,644/mo</span>
+                  <span className="ml-auto text-[11px] font-bold">EMI ₹7,481/mo</span>
                 </div>
               </div>
 

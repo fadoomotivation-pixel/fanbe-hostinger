@@ -1,14 +1,22 @@
-// ✅ RATES, BOOKING % & EMI DURATIONS UPDATED — Feb 20, 2026
-// Base plot size for starting price display: 50 sq yd
+// ✅ RATES FROM THE OFFICIAL DECK — FANBE_GROUPS_ALL_SITE_PPT, 6 Dec 2026
+// Base plot size for the starting-price display: 50 sq yd
 //
 // OFFICIAL PAYMENT PLANS (SOURCE OF TRUTH):
-// Project                  Rate      Booking%  EMI Duration
-// Shree Kunj Bihari        ₹7,525    10%       60 months
-// Shri Khatu Shyam         ₹7,525    10%       60 months
-// Shree Jagannath Dham     ₹8,025    10%       54 months
-// Gokul Vatika             ₹10,025   10%       24 months
-// Brij Vatika (E Block)    ₹15,525   10%       40 months
-// Maa Semri Vatika         ₹15,525   15%       24 months
+// Project                  Rate       Booking%  EMI Duration
+// Shree Kunj Bihari        ₹9,975     10% *     60 months
+// Shri Khatu Shyam         ₹7,525     10% **    60 months
+// Shree Jagannath Dham     ₹8,525     10% *     24 months
+// Shree Gokul Vatika       ₹15,525    35%       36 months
+// Brij Vatika (E Block)    ₹18,525    35%       40 months
+// Maa Semri Vatika         ₹18,525    35%       24 months
+//
+//  * Booking % is not stated in the deck for these two; the 10% already on the
+//    site is carried forward. Confirm before quoting a booking amount.
+// ** Khatu Shyam Enclave is absent from the deck entirely.
+//
+// Not on the site yet, both in the deck:
+//   Brij Vatika Block ABCD  ₹18,525/sq yd, one-time, 3 months
+//   Shree Balaji Enclave & Industrial Park  ₹7,525/sq yd, 48 months
 
 const projects = [
   {
@@ -26,9 +34,9 @@ const projects = [
       'Interest-Free Payment Plans'
     ],
     pricing: {
-      startingPrice: '₹3,76,250',
-      pricePerSqYd: '₹7,525',
-      pricePerSqYdNum: 7525,
+      startingPrice: '₹4,98,750',
+      pricePerSqYd: '₹9,975',
+      pricePerSqYdNum: 9975,
       bookingPct: 0.10,
       bookingPctDisplay: '10%',
       emiMonths: 60,
@@ -80,17 +88,17 @@ const projects = [
     description: 'Shree Jagannath Dham brings you closer to the divine in Mathura, the birthplace of Lord Krishna. This project combines spiritual significance with modern infrastructure for a complete living experience.',
     highlights: ['Prime Location in Mathura', 'Approved Layout Plan', 'Interest-Free Installments', 'Immediate Possession', 'Investment Opportunity', 'Peaceful Environment'],
     pricing: {
-      startingPrice: '₹4,01,250',
-      pricePerSqYd: '₹8,025',
-      pricePerSqYdNum: 8025,
+      startingPrice: '₹4,26,250',
+      pricePerSqYd: '₹8,525',
+      pricePerSqYdNum: 8525,
       bookingPct: 0.10,
       bookingPctDisplay: '10%',
-      emiMonths: 54,
+      emiMonths: 24,
       plotSizes: ['50 sq yd', '100 sq yd', '150 sq yd', '200 sq yd', '250 sq yd']
     },
     amenities: ['Wide Roads - 40ft & 60ft', 'Underground Cabling', 'Street Lights', 'Bore Water Supply', 'Drainage System', 'Park & Green Areas', 'Community Center', '24x7 Security'],
     paymentPlans: [
-      { name: 'Standard Plan', downPayment: '10%', installments: '54 months interest-free', registryOn: '10% payment' }
+      { name: 'Standard Plan', downPayment: '10%', installments: '24 months interest-free', registryOn: '10% payment' }
     ],
     images: [
       'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800',
@@ -107,17 +115,17 @@ const projects = [
     description: 'Brij Vatika E Block offers you a chance to own a piece of the sacred Braj region. With modern amenities and traditional values, this project is ideal for both living and investment.',
     highlights: ['Located in Sacred Braj Region', 'Fully Developed Infrastructure', 'Clear Documentation', 'Registry on 30% Payment', 'No Brokerage', 'Direct from Developer'],
     pricing: {
-      startingPrice: '₹7,76,250',
-      pricePerSqYd: '₹15,525',
-      pricePerSqYdNum: 15525,
-      bookingPct: 0.10,
-      bookingPctDisplay: '10%',
+      startingPrice: '₹9,26,250',
+      pricePerSqYd: '₹18,525',
+      pricePerSqYdNum: 18525,
+      bookingPct: 0.35,
+      bookingPctDisplay: '35%',
       emiMonths: 40,
       plotSizes: ['50 sq yd', '100 sq yd', '150 sq yd', '200 sq yd', '250 sq yd']
     },
     amenities: ['Concrete Roads', 'Solar Street Lights', 'RO Water Plant', 'Electricity Meters', 'Sewerage System', 'Landscaping', 'Children Park', 'Security Cabin'],
     paymentPlans: [
-      { name: 'Standard Plan', downPayment: '10%', installments: '40 months interest-free', registryOn: '30% payment' }
+      { name: 'Standard Plan', downPayment: '35%', installments: '40 months interest-free', registryOn: '30% payment' }
     ],
     images: [
       'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800',
@@ -134,17 +142,17 @@ const projects = [
     description: 'Shree Gokul Vatika is situated in Gokul, where Lord Krishna spent his childhood. This project offers premium residential plots with world-class facilities in a spiritually rich environment.',
     highlights: ['Near Gokul Temple', 'Premium Gated Community', 'Free Site Visit with Pick-Drop', 'Best Price in Area', 'High ROI Potential', 'Transparent Pricing'],
     pricing: {
-      startingPrice: '₹5,01,250',
-      pricePerSqYd: '₹10,025',
-      pricePerSqYdNum: 10025,
-      bookingPct: 0.10,
-      bookingPctDisplay: '10%',
-      emiMonths: 24,
+      startingPrice: '₹7,76,250',
+      pricePerSqYd: '₹15,525',
+      pricePerSqYdNum: 15525,
+      bookingPct: 0.35,
+      bookingPctDisplay: '35%',
+      emiMonths: 36,
       plotSizes: ['50 sq yd', '100 sq yd', '150 sq yd', '200 sq yd', '250 sq yd']
     },
     amenities: ['60ft Wide Main Road', 'Interlocking Tile Roads', 'LED Street Lights', 'Underground Water Tank', 'Electricity Connection', 'Sewerage Line', 'Meditation Center', 'Jogging Track', 'Gated Entry'],
     paymentPlans: [
-      { name: 'Standard Plan', downPayment: '10%', installments: '24 months interest-free', registryOn: '35% payment' }
+      { name: 'Standard Plan', downPayment: '35%', installments: '36 months interest-free', registryOn: '35% payment' }
     ],
     images: [
       'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=800',
@@ -161,17 +169,17 @@ const projects = [
     description: 'Maa Semri Vatika offers premium residential plots with excellent value appreciation potential. Perfect for first-time buyers and investors looking for strong ROI in the Mathura region.',
     highlights: ['High Appreciation Zone', 'Near NH-2 Connectivity', 'Approved by Local Authority', 'Transparent Pricing', 'No Extra Charges', 'Quick Registry Process'],
     pricing: {
-      startingPrice: '₹7,76,250',
-      pricePerSqYd: '₹15,525',
-      pricePerSqYdNum: 15525,
-      bookingPct: 0.15,
-      bookingPctDisplay: '15%',
+      startingPrice: '₹9,26,250',
+      pricePerSqYd: '₹18,525',
+      pricePerSqYdNum: 18525,
+      bookingPct: 0.35,
+      bookingPctDisplay: '35%',
       emiMonths: 24,
       plotSizes: ['50 sq yd', '100 sq yd', '150 sq yd', '200 sq yd']
     },
     amenities: ['Paved Internal Roads', 'Street Lighting', 'Water Supply', 'Electricity Poles', 'Boundary Wall', 'Main Gate', 'Green Belt', 'Open Spaces'],
     paymentPlans: [
-      { name: 'Standard Plan', downPayment: '15%', installments: '24 months interest-free', registryOn: '40% payment' }
+      { name: 'Standard Plan', downPayment: '35%', installments: '24 months interest-free', registryOn: '40% payment' }
     ],
     images: [
       'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800',

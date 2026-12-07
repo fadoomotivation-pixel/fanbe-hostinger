@@ -1,13 +1,24 @@
-// ✅ PRICING CORRECTED - Feb 20, 2026, 8:07 PM IST
-// All rates, EMI months, and pricing tables updated to match official payment plans
+// ✅ RATES FROM THE OFFICIAL DECK — FANBE_GROUPS_ALL_SITE_PPT, 6 Dec 2026
 //
-// OFFICIAL RATES (SOURCE OF TRUTH):
-// Shree Kunj Bihari:    ₹7,525/sq yd | 60 months | 10% booking
-// Khatu Shyam Enclave:  ₹7,525/sq yd | 60 months | 10% booking  
-// Shree Jagannath Dham: ₹8,025/sq yd | 54 months | 10% booking
-// Gokul Vatika:         ₹10,025/sq yd | 24 months | 10% booking
-// Brij Vatika:          ₹15,525/sq yd | 40 months | 10% booking
-// Maa Semri Vatika:     ₹15,525/sq yd | 24 months | 15% booking
+// OFFICIAL RATES (SOURCE OF TRUTH — the deck's own "साइट नाम और रेट" page):
+// Shree Kunj Bihari:    ₹9,975/sq yd  | 60 months | 10% booking *
+// Khatu Shyam Enclave:  ₹7,525/sq yd  | 60 months | 10% booking **
+// Shree Jagannath Dham: ₹8,525/sq yd  | 24 months | 10% booking *
+// Shree Gokul Vatika:   ₹15,525/sq yd | 36 months | 35% booking
+// Brij Vatika (Block E):₹18,525/sq yd | 40 months | 35% booking
+// Maa Semri Vatika:     ₹18,525/sq yd | 24 months | 35% booking
+//
+//  * The deck gives rate and tenure for these two but not a booking %, so the
+//    10% that was already on the site is carried forward. Confirm before a
+//    customer is quoted a booking amount from it.
+// ** Khatu Shyam Enclave does not appear in the deck at all. Left untouched.
+//
+// Two sites in the deck are NOT on the website yet:
+//   Brij Vatika Block ABCD  ₹18,525/sq yd, one-time, 3 months
+//   Shree Balaji Enclave & Industrial Park  ₹7,525/sq yd, 48 months
+//
+// EMI rows are rate x size, minus the booking %, divided by the tenure, and
+// rounded. Regenerate them with the whole table — never edit one row by hand.
 
 export const projectsData = [
   {
@@ -57,22 +68,22 @@ export const projectsData = [
       'No hidden charges - transparent pricing'
     ],
     
-    pricePerSqYard: 7525,
+    pricePerSqYard: 9975,
     bookingPercentage: '10%',
     emiMonths: 60,
     emiInterest: '0%',
     registryPayment: '35%',
     
     pricing: [
-      { size: 50, rate: 7525, total: 376250, booking: 37625, rest: 338625, emi: 5644 },
-      { size: 55, rate: 7525, total: 413875, booking: 41387, rest: 372488, emi: 6208 },
-      { size: 60, rate: 7525, total: 451500, booking: 45150, rest: 406350, emi: 6772 },
-      { size: 80, rate: 7525, total: 602000, booking: 60200, rest: 541800, emi: 9030 },
-      { size: 100, rate: 7525, total: 752500, booking: 75250, rest: 677250, emi: 11287 },
-      { size: 120, rate: 7525, total: 903000, booking: 90300, rest: 812700, emi: 13545 },
-      { size: 150, rate: 7525, total: 1128750, booking: 112875, rest: 1015875, emi: 16931 },
-      { size: 200, rate: 7525, total: 1505000, booking: 150500, rest: 1354500, emi: 22575 },
-      { size: 250, rate: 7525, total: 1881250, booking: 188125, rest: 1693125, emi: 28219 }
+      { size: 50, rate: 9975, total: 498750, booking: 49875, rest: 448875, emi: 7481 },
+      { size: 55, rate: 9975, total: 548625, booking: 54862, rest: 493763, emi: 8229 },
+      { size: 60, rate: 9975, total: 598500, booking: 59850, rest: 538650, emi: 8978 },
+      { size: 80, rate: 9975, total: 798000, booking: 79800, rest: 718200, emi: 11970 },
+      { size: 100, rate: 9975, total: 997500, booking: 99750, rest: 897750, emi: 14962 },
+      { size: 120, rate: 9975, total: 1197000, booking: 119700, rest: 1077300, emi: 17955 },
+      { size: 150, rate: 9975, total: 1496250, booking: 149625, rest: 1346625, emi: 22444 },
+      { size: 200, rate: 9975, total: 1995000, booking: 199500, rest: 1795500, emi: 29925 },
+      { size: 250, rate: 9975, total: 2493750, booking: 249375, rest: 2244375, emi: 37406 }
     ],
     
     trustBadges: [
@@ -187,10 +198,10 @@ export const projectsData = [
     
     pricing: [
       { size: 50, rate: 7525, total: 376250, booking: 37625, rest: 338625, emi: 5644 },
-      { size: 55, rate: 7525, total: 413875, booking: 41387, rest: 372488, emi: 6208 },
+      { size: 55, rate: 7525, total: 413875, booking: 41388, rest: 372487, emi: 6208 },
       { size: 60, rate: 7525, total: 451500, booking: 45150, rest: 406350, emi: 6772 },
       { size: 80, rate: 7525, total: 602000, booking: 60200, rest: 541800, emi: 9030 },
-      { size: 100, rate: 7525, total: 752500, booking: 75250, rest: 677250, emi: 11287 },
+      { size: 100, rate: 7525, total: 752500, booking: 75250, rest: 677250, emi: 11288 },
       { size: 120, rate: 7525, total: 903000, booking: 90300, rest: 812700, emi: 13545 },
       { size: 150, rate: 7525, total: 1128750, booking: 112875, rest: 1015875, emi: 16931 },
       { size: 200, rate: 7525, total: 1505000, booking: 150500, rest: 1354500, emi: 22575 },
@@ -264,20 +275,20 @@ export const projectsData = [
       '40-month EMI makes it affordable'
     ],
     
-    pricePerSqYard: 15525,
-    bookingPercentage: '10%',
+    pricePerSqYard: 18525,
+    bookingPercentage: '35%',
     emiMonths: 40,
     emiInterest: '0%',
     registryPayment: '30%',
     
     pricing: [
-      { size: 50, rate: 15525, total: 776250, booking: 77625, rest: 698625, emi: 17465 },
-      { size: 60, rate: 15525, total: 931500, booking: 93150, rest: 838350, emi: 20958 },
-      { size: 80, rate: 15525, total: 1242000, booking: 124200, rest: 1117800, emi: 27945 },
-      { size: 100, rate: 15525, total: 1552500, booking: 155250, rest: 1397250, emi: 34931 },
-      { size: 120, rate: 15525, total: 1863000, booking: 186300, rest: 1676700, emi: 41917 },
-      { size: 150, rate: 15525, total: 2328750, booking: 232875, rest: 2095875, emi: 52396 },
-      { size: 200, rate: 15525, total: 3105000, booking: 310500, rest: 2794500, emi: 69862 }
+      { size: 50, rate: 18525, total: 926250, booking: 324188, rest: 602062, emi: 15052 },
+      { size: 60, rate: 18525, total: 1111500, booking: 389025, rest: 722475, emi: 18062 },
+      { size: 80, rate: 18525, total: 1482000, booking: 518700, rest: 963300, emi: 24082 },
+      { size: 100, rate: 18525, total: 1852500, booking: 648375, rest: 1204125, emi: 30103 },
+      { size: 120, rate: 18525, total: 2223000, booking: 778050, rest: 1444950, emi: 36124 },
+      { size: 150, rate: 18525, total: 2778750, booking: 972562, rest: 1806188, emi: 45155 },
+      { size: 200, rate: 18525, total: 3705000, booking: 1296750, rest: 2408250, emi: 60206 }
     ],
     
     trustBadges: [
@@ -352,22 +363,22 @@ export const projectsData = [
       'Limited availability creates urgency'
     ],
     
-    pricePerSqYard: 8025,
+    pricePerSqYard: 8525,
     bookingPercentage: '10%',
-    emiMonths: 54,
+    emiMonths: 24,
     emiInterest: '0%',
     registryPayment: '30%',
     
     pricing: [
-      { size: 50, rate: 8025, total: 401250, booking: 40125, rest: 361125, emi: 6687 },
-      { size: 55, rate: 8025, total: 441375, booking: 44137, rest: 397238, emi: 7356 },
-      { size: 60, rate: 8025, total: 481500, booking: 48150, rest: 433350, emi: 8025 },
-      { size: 80, rate: 8025, total: 642000, booking: 64200, rest: 577800, emi: 10700 },
-      { size: 100, rate: 8025, total: 802500, booking: 80250, rest: 722250, emi: 13375 },
-      { size: 120, rate: 8025, total: 963000, booking: 96300, rest: 866700, emi: 16050 },
-      { size: 150, rate: 8025, total: 1203750, booking: 120375, rest: 1083375, emi: 20062 },
-      { size: 200, rate: 8025, total: 1605000, booking: 160500, rest: 1444500, emi: 26750 },
-      { size: 250, rate: 8025, total: 2006250, booking: 200625, rest: 1805625, emi: 33437 }
+      { size: 50, rate: 8525, total: 426250, booking: 42625, rest: 383625, emi: 15984 },
+      { size: 55, rate: 8525, total: 468875, booking: 46888, rest: 421987, emi: 17583 },
+      { size: 60, rate: 8525, total: 511500, booking: 51150, rest: 460350, emi: 19181 },
+      { size: 80, rate: 8525, total: 682000, booking: 68200, rest: 613800, emi: 25575 },
+      { size: 100, rate: 8525, total: 852500, booking: 85250, rest: 767250, emi: 31969 },
+      { size: 120, rate: 8525, total: 1023000, booking: 102300, rest: 920700, emi: 38362 },
+      { size: 150, rate: 8525, total: 1278750, booking: 127875, rest: 1150875, emi: 47953 },
+      { size: 200, rate: 8525, total: 1705000, booking: 170500, rest: 1534500, emi: 63938 },
+      { size: 250, rate: 8525, total: 2131250, booking: 213125, rest: 1918125, emi: 79922 }
     ],
     
     trustBadges: [
@@ -458,22 +469,22 @@ export const projectsData = [
       'Perfect for long-term wealth creation'
     ],
     
-    pricePerSqYard: 10025,
-    bookingPercentage: '10%',
-    emiMonths: 24,
+    pricePerSqYard: 15525,
+    bookingPercentage: '35%',
+    emiMonths: 36,
     emiInterest: '0%',
     registryPayment: '35%',
     
     pricing: [
-      { size: 50, rate: 10025, total: 501250, booking: 50125, rest: 451125, emi: 18796 },
-      { size: 55, rate: 10025, total: 551375, booking: 55137, rest: 496238, emi: 20676 },
-      { size: 60, rate: 10025, total: 601500, booking: 60150, rest: 541350, emi: 22556 },
-      { size: 80, rate: 10025, total: 802000, booking: 80200, rest: 721800, emi: 30075 },
-      { size: 100, rate: 10025, total: 1002500, booking: 100250, rest: 902250, emi: 37593 },
-      { size: 120, rate: 10025, total: 1203000, booking: 120300, rest: 1082700, emi: 45112 },
-      { size: 150, rate: 10025, total: 1503750, booking: 150375, rest: 1353375, emi: 56390 },
-      { size: 200, rate: 10025, total: 2005000, booking: 200500, rest: 1804500, emi: 75187 },
-      { size: 250, rate: 10025, total: 2506250, booking: 250625, rest: 2255625, emi: 93984 }
+      { size: 50, rate: 15525, total: 776250, booking: 271688, rest: 504562, emi: 14016 },
+      { size: 55, rate: 15525, total: 853875, booking: 298856, rest: 555019, emi: 15417 },
+      { size: 60, rate: 15525, total: 931500, booking: 326025, rest: 605475, emi: 16819 },
+      { size: 80, rate: 15525, total: 1242000, booking: 434700, rest: 807300, emi: 22425 },
+      { size: 100, rate: 15525, total: 1552500, booking: 543375, rest: 1009125, emi: 28031 },
+      { size: 120, rate: 15525, total: 1863000, booking: 652050, rest: 1210950, emi: 33638 },
+      { size: 150, rate: 15525, total: 2328750, booking: 815062, rest: 1513688, emi: 42047 },
+      { size: 200, rate: 15525, total: 3105000, booking: 1086750, rest: 2018250, emi: 56062 },
+      { size: 250, rate: 15525, total: 3881250, booking: 1358438, rest: 2522812, emi: 70078 }
     ],
     
     trustBadges: [
@@ -581,20 +592,20 @@ export const projectsData = [
       '24-month EMI makes luxury affordable'
     ],
     
-    pricePerSqYard: 15525,
-    bookingPercentage: '15%',
+    pricePerSqYard: 18525,
+    bookingPercentage: '35%',
     emiMonths: 24,
     emiInterest: '0%',
     registryPayment: '40%',
     
     pricing: [
-      { size: 60, rate: 15525, total: 931500, booking: 139725, rest: 791775, emi: 32990 },
-      { size: 80, rate: 15525, total: 1242000, booking: 186300, rest: 1055700, emi: 43987 },
-      { size: 100, rate: 15525, total: 1552500, booking: 232875, rest: 1319625, emi: 54984 },
-      { size: 120, rate: 15525, total: 1863000, booking: 279450, rest: 1583550, emi: 65981 },
-      { size: 150, rate: 15525, total: 2328750, booking: 349312, rest: 1979438, emi: 82476 },
-      { size: 200, rate: 15525, total: 3105000, booking: 465750, rest: 2639250, emi: 109968 },
-      { size: 250, rate: 15525, total: 3881250, booking: 582187, rest: 3299063, emi: 137460 }
+      { size: 60, rate: 18525, total: 1111500, booking: 389025, rest: 722475, emi: 30103 },
+      { size: 80, rate: 18525, total: 1482000, booking: 518700, rest: 963300, emi: 40138 },
+      { size: 100, rate: 18525, total: 1852500, booking: 648375, rest: 1204125, emi: 50172 },
+      { size: 120, rate: 18525, total: 2223000, booking: 778050, rest: 1444950, emi: 60206 },
+      { size: 150, rate: 18525, total: 2778750, booking: 972562, rest: 1806188, emi: 75258 },
+      { size: 200, rate: 18525, total: 3705000, booking: 1296750, rest: 2408250, emi: 100344 },
+      { size: 250, rate: 18525, total: 4631250, booking: 1620938, rest: 3010312, emi: 125430 }
     ],
     
     trustBadges: [

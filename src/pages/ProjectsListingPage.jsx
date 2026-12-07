@@ -21,7 +21,6 @@ const PROJECT_FOLDER_MAP = {
   'brij-vatika':        'projects/brij-vatika',
   'jagannath-dham':     'projects/jagannath-dham',
   'gokul-vatika':       'projects/gokul-vatika',
-  'maa-semri-vatika':   'projects/maa-semri-vatika',
 };
 
 const getSupabaseHeroUrl = (slug) => {
@@ -147,26 +146,6 @@ const projects = [
     status: 'available', statusLabel: 'Available', statusColor: 'bg-blue-500',
     highlights: ['Near Gokul Temple', 'Premium Gated Community', 'High ROI Potential'],
     pricing: buildPricing(15525, 0.35, 36, [50, 100, 150, 200, 250]),
-  },
-  {
-    id: 'maa-semri-vatika',
-    slug: 'maa-semri-vatika',
-    name: 'Maa Semri Vatika',
-    displayName: 'Semri Vatika',
-    logo: '/images/projects/semri_vatika.png',
-    location: 'Near Mathura, UP',
-    region: 'mathura',
-    logoGradient: 'from-purple-500 to-violet-700',
-    priceDisplay: '₹18,525',
-    startingDisplay: '₹9.26L',
-    startingPrice: 926250,
-    emiDisplay: '₹25,086',
-    emi: 25086,
-    emiMonths: 24,
-    bookingPct: '35%',
-    status: 'new', statusLabel: 'New Launch', statusColor: 'bg-purple-500',
-    highlights: ['High Appreciation Zone', 'Near NH-2', 'Approved Layout'],
-    pricing: buildPricing(18525, 0.35, 24, [50, 100, 150, 200, 250]),
   },
 ];
 
@@ -349,7 +328,7 @@ const ProjectsListingPage = () => {
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
       <Helmet>
         <title>Our Projects | Fanbe Group — Premium Plots in Vrindavan, Mathura & Rajasthan</title>
-        <meta name="description" content="6 premium residential plot projects. Starting ₹3.76L. 0% interest EMI. Instant registry. 15,000+ happy families." />
+        <meta name="description" content="5 premium residential plot projects. Starting ₹3.76L. 0% interest EMI. Instant registry. 15,000+ happy families." />
       </Helmet>
 
       {/* ── TRUST BAND ─────────────────────────────────────────── */}

@@ -6,7 +6,6 @@
 // Shree Jagannath Dham: ₹8,525/sq yd  | 24 months | 10% booking *
 // Shree Gokul Vatika:   ₹15,525/sq yd | 36 months | 35% booking
 // Brij Vatika (Block E):₹18,525/sq yd | 40 months | 35% booking
-// Maa Semri Vatika:     ₹18,525/sq yd | 24 months | 35% booking
 //
 //  * The deck gives rate and tenure for these two but not a booking %, so the
 //    10% that was already on the site is carried forward. Confirm before a
@@ -16,6 +15,9 @@
 // Two sites in the deck are NOT on the website yet:
 //   Brij Vatika Block ABCD  ₹18,525/sq yd, one-time, 3 months
 //   Shree Balaji Enclave & Industrial Park  ₹7,525/sq yd, 48 months
+//
+// Maa Semri Vatika was taken off the website on 7 Dec 2026 at the owner's
+// request. Its CRM records are untouched.
 //
 // EMI rows are rate x size, minus the booking %, divided by the tenure, and
 // rounded. Regenerate them with the whole table — never edit one row by hand.
@@ -503,126 +505,5 @@ export const projectsData = [
       keywords: 'Investment plots in Mathura near NH2, Gated community plots Mathura, Gokul Vatika Fanbe Group, 30ft wide road plots, CCTV gated colony Mathura, Professional township near Gokul, Plots on NH2 Mathura'
     }
   },
-  {
-    slug: 'maa-semri-vatika',
-    title: 'Maa Semri Vatika',
-    subline: 'A World-Class Township for Your Family - Elite Living in Holy Braj',
-    heroImage: 'https://mfgjzkaabyltscgrkhdz.supabase.co/storage/v1/object/public/project-images/projects/maa-semri-vatika/hero.jpg',
-    logo: '/images/projects/semri_vatika.png',
-    overview: 'Experience world-class township living at Maa Simri Vatika - the premium gated colony that redefines luxury in the holy land of Braj. Perfectly positioned at the center of Vrindavan, Mathura City, and Govardhan, this elite community offers grand entrance gates, lush green parks, and wide blacktop roads. With 24-month easy EMI and proximity to the sacred Maa Simri Mandir, this is where modern luxury meets spiritual peace.',
-    location: 'Mathura-Govardhan Road, Near Maa Simri Mandir, UP',
-    
-    locationTriangle: [
-      { icon: '🛕', label: 'Vrindavan', distance: '12 Minutes', direction: 'North' },
-      { icon: '🏛️', label: 'Mathura City', distance: '10 Minutes', direction: 'West' },
-      { icon: '⛰️', label: 'Govardhan', distance: '15 Minutes', direction: 'East' }
-    ],
-    
-    quickStats: [
-      { icon: '🌟', label: 'World-Class', distance: 'Premium' },
-      { icon: '🏰', label: 'Elite Township', distance: 'Luxury' },
-      { icon: '📅', label: '24-Month EMI', distance: 'Easy' }
-    ],
-    
-    locationMarkers: [
-      { icon: '🙏', label: 'Maa Simri Mandir', distance: '2 Minutes', description: 'Sacred temple with divine history' },
-      { icon: '🛕', label: 'Vrindavan Temples', distance: '12 Minutes', description: 'All major Krishna temples' },
-      { icon: '🏛️', label: 'Mathura City Center', distance: '10 Minutes', description: 'Shopping, hospitals, schools' },
-      { icon: '⛰️', label: 'Govardhan Parikrama', distance: '15 Minutes', description: 'Holy pilgrimage circuit' },
-      { icon: '🛣️', label: 'NH2 & Expressway', distance: '8 Minutes', description: 'Superior connectivity' }
-    ],
 
-    keyHighlights: [
-      'World-Class Premium Township in Holy Braj',
-      'Strategic Center Point: Vrindavan-Mathura-Govardhan',
-      'Grand Entrance Gate with Architectural Excellence',
-      'Lush Green Parks with Landscaped Gardens',
-      'Wide Blacktop Roads (40ft Main, 30ft Internal)',
-      'Premium Amenities - Club, Temple, Playground',
-      'Elite Community Living - Best Families',
-      '24-Month Easy EMI - Most Flexible Payment'
-    ],
-    
-    premiumAmenities: [
-      { 
-        icon: '🏰', 
-        label: 'Grand Entrance Gate', 
-        description: 'Architecturally designed entrance with security cabin and decorative lighting',
-        category: 'Premium'
-      },
-      { 
-        icon: '🌳', 
-        label: 'Lush Green Parks', 
-        description: 'Professionally landscaped gardens with walking tracks and seating areas',
-        category: 'Lifestyle'
-      },
-      { 
-        icon: '🛣️', 
-        label: 'Wide Blacktop Roads', 
-        description: '40ft main roads and 30ft internal roads - wider than city standards',
-        category: 'Infrastructure'
-      },
-      { 
-        icon: '🏟️', 
-        label: 'Community Club', 
-        description: 'Modern clubhouse with indoor games and event space',
-        category: 'Social'
-      },
-      { 
-        icon: '🛕', 
-        label: 'Temple Complex', 
-        description: 'Beautiful temple inside society for daily prayers',
-        category: 'Spiritual'
-      },
-      { 
-        icon: '🎪', 
-        label: 'Kids Playground', 
-        description: 'Safe play area with modern equipment for children',
-        category: 'Family'
-      }
-    ],
-
-    investmentBenefits: [
-      'Premium township attracts elite buyers',
-      'Strategic triangle location ensures high demand',
-      'World-class amenities command premium prices',
-      'Religious tourism growing exponentially',
-      'Perfect for luxury retirement homes',
-      'Close to all three major pilgrimage sites',
-      '24-month EMI makes luxury affordable'
-    ],
-    
-    pricePerSqYard: 18525,
-    bookingPercentage: '35%',
-    emiMonths: 24,
-    emiInterest: '0%',
-    registryPayment: '40%',
-    
-    pricing: [
-      { size: 60, rate: 18525, total: 1111500, booking: 389025, rest: 722475, emi: 30103 },
-      { size: 80, rate: 18525, total: 1482000, booking: 518700, rest: 963300, emi: 40138 },
-      { size: 100, rate: 18525, total: 1852500, booking: 648375, rest: 1204125, emi: 50172 },
-      { size: 120, rate: 18525, total: 2223000, booking: 778050, rest: 1444950, emi: 60206 },
-      { size: 150, rate: 18525, total: 2778750, booking: 972562, rest: 1806188, emi: 75258 },
-      { size: 200, rate: 18525, total: 3705000, booking: 1296750, rest: 2408250, emi: 100344 },
-      { size: 250, rate: 18525, total: 4631250, booking: 1620938, rest: 3010312, emi: 125430 }
-    ],
-    
-    trustBadges: [
-      { icon: 'BadgeCheck', text: 'World-Class' },
-      { icon: 'FileCheck', text: 'Premium Township' },
-      { icon: 'ShieldCheck', text: 'Elite Community' },
-      { icon: 'Receipt', text: '24-Month EMI' }
-    ],
-
-    whatsappUrl: 'https://wa.me/918076146988?text=I%20am%20interested%20in%20Maa%20Simri%20Vatika%20-%20Luxury%20Plots%20near%20Vrindavan',
-    brochureUrl: '#',
-    ctaTheme: 'luxury',
-    
-    meta: {
-      title: 'Maa Simri Vatika - Luxury Township Plots near Maa Simri Mandir | Plots on Mathura-Govardhan Road | Premium Gated Colony Vrindavan',
-      description: 'Experience elite living at Maa Simri Vatika. A world-class gated township perfectly located near Maa Simri Mandir with easy access to Vrindavan and Mathura. Grand entrance, lush parks, 24-month easy EMI. Premium residential plots.',
-      keywords: 'Luxury township plots near Maa Simri Mandir, Plots on Mathura-Govardhan road, Premium gated colony Vrindavan, World-class township Mathura, Elite residential plots Braj, Luxury plots near Govardhan, Premium society Mathura Vrindavan'
-    }
-  }
 ];

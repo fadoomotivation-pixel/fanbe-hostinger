@@ -8,11 +8,13 @@
 // Shree Jagannath Dham     ₹8,525     10% *     24 months
 // Shree Gokul Vatika       ₹15,525    35%       36 months
 // Brij Vatika (E Block)    ₹18,525    35%       40 months
-// Maa Semri Vatika         ₹18,525    35%       24 months
 //
 //  * Booking % is not stated in the deck for these two; the 10% already on the
 //    site is carried forward. Confirm before quoting a booking amount.
 // ** Khatu Shyam Enclave is absent from the deck entirely.
+//
+// Maa Semri Vatika was taken off the website on 7 Dec 2026 at the owner's
+// request. Its CRM records are untouched.
 //
 // Not on the site yet, both in the deck:
 //   Brij Vatika Block ABCD  ₹18,525/sq yd, one-time, 3 months
@@ -161,33 +163,7 @@ const projects = [
     ],
     mapLocation: { lat: 27.4400, lng: 77.7200, embedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=77.7100%2C27.4300%2C77.7300%2C27.4500&layer=mapnik' }
   },
-  {
-    id: 'maa-semri-vatika',
-    name: 'Maa Semri Vatika',
-    location: 'Near Mathura, Uttar Pradesh',
-    shortDescription: 'Premium plots with high appreciation potential',
-    description: 'Maa Semri Vatika offers premium residential plots with excellent value appreciation potential. Perfect for first-time buyers and investors looking for strong ROI in the Mathura region.',
-    highlights: ['High Appreciation Zone', 'Near NH-2 Connectivity', 'Approved by Local Authority', 'Transparent Pricing', 'No Extra Charges', 'Quick Registry Process'],
-    pricing: {
-      startingPrice: '₹9,26,250',
-      pricePerSqYd: '₹18,525',
-      pricePerSqYdNum: 18525,
-      bookingPct: 0.35,
-      bookingPctDisplay: '35%',
-      emiMonths: 24,
-      plotSizes: ['50 sq yd', '100 sq yd', '150 sq yd', '200 sq yd']
-    },
-    amenities: ['Paved Internal Roads', 'Street Lighting', 'Water Supply', 'Electricity Poles', 'Boundary Wall', 'Main Gate', 'Green Belt', 'Open Spaces'],
-    paymentPlans: [
-      { name: 'Standard Plan', downPayment: '35%', installments: '24 months interest-free', registryOn: '40% payment' }
-    ],
-    images: [
-      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800',
-      'https://images.unsplash.com/photo-1600566752734-114e4a19e0c8?w=800',
-      'https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?w=800'
-    ],
-    mapLocation: { lat: 27.5500, lng: 77.6500, embedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=77.6400%2C27.5400%2C77.6600%2C27.5600&layer=mapnik' }
-  }
+
 ];
 
 export default projects;

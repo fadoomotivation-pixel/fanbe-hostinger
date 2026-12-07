@@ -336,7 +336,7 @@ const AboutPage = () => {
                 {
                   year: '2024',
                   title: 'Premium Projects Launch',
-                  desc: 'Brij Vatika (Vrindavan) aur Maa Semri Vatika (Mathura-Govardhan) — premium townships launch.',
+                  desc: 'Brij Vatika (Vrindavan) — premium township launch.',
                   highlight: false
                 },
                 {

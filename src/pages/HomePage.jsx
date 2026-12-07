@@ -21,7 +21,6 @@ const PROJECT_FOLDER_MAP = {
   'brij-vatika':        'projects/brij-vatika',
   'jagannath-dham':     'projects/jagannath-dham',
   'gokul-vatika':       'projects/gokul-vatika',
-  'maa-semri-vatika':   'projects/maa-semri-vatika',
 };
 
 const getSupabaseHeroUrl = (slug) => {
@@ -73,19 +72,6 @@ const projects = [
     emiMonths: 36,
     bookingPct: '35%',
     status: 'Available'
-  },
-  {
-    id: 'maa-semri-vatika',
-    slug: 'maa-semri-vatika',
-    nameEn: 'Maa Semri Vatika',
-    logo: '/images/projects/semri_vatika.png',
-    location: 'Semri, Mathura',
-    startingPrice: '₹9.26 Lakhs',
-    bookingAmt: '₹3,24,188 (35%)',
-    emi: '₹25,086/month',
-    emiMonths: 24,
-    bookingPct: '35%',
-    status: 'New Launch'
   },
   {
     id: 'jagannath-dham',

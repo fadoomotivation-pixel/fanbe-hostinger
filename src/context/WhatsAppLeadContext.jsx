@@ -8,7 +8,9 @@
 // provider intercepts the *intent* at two chokepoints:
 //
 //   1. a capture-phase document click listener, for <a href="…wa.me…">
-//   2. a patched window.open, for the imperative call sites
+//   2. a patched window.open, for the imperative call sites. The patch is
+//      best-effort: if the host property is read-only the assignment is
+//      skipped, because throwing here blanks the whole page.
 //
 // The form is a gate, not a dead end. No CTA reaches WhatsApp until a number
 // has been left — there is no skip, and no browser trick around it — but once
@@ -51,6 +53,23 @@ const projectFromPath = (pathname) => {
   if (!match) return '';
   const project = projectsData.find(p => p.slug === match[1]);
   return project ? project.title : '';
+};
+
+// Host objects like window.open can be frozen by a popup blocker or a privacy
+// extension. This file is an ES module, so a bare assignment throws TypeError
+// ("Cannot assign to read only property 'open'") and the error boundary
+// replaces the page. Skip the write when the descriptor says it is not
+// writable. The try/catch still covers hosts that report a writable
+// descriptor and throw anyway.
+const windowOpenIsAssignable = () => {
+  try {
+    const desc = Object.getOwnPropertyDescriptor(window, 'open');
+    if (!desc) return typeof window.open === 'function';
+    if ('writable' in desc) return desc.writable === true;
+    return typeof desc.set === 'function';
+  } catch {
+    return false;
+  }
 };
 
 export const WhatsAppLeadProvider = ({ children }) => {
@@ -173,15 +192,35 @@ export const WhatsAppLeadProvider = ({ children }) => {
 
   // ── Chokepoint 2: window.open('https://wa.me/…') ──────────────────────────
   // A WhatsApp URL is swallowed and never passed to the real window.open.
-  // Everything else opens as normal.
+  // Everything else opens as normal. Anchor clicks are already covered above;
+  // this patch exists for onClick handlers that call window.open directly.
+  // If it cannot be installed, those handlers fall through to the browser
+  // instead of taking the site down.
   useEffect(() => {
-    const native = window.open.bind(window);
-    nativeOpenRef.current = native;
-    window.open = (url, ...rest) => {
-      if (handleIntent(url)) return null;
-      return native(url, ...rest);
+    let native = null;
+    let patched = false;
+
+    try {
+      if (typeof window.open === 'function') {
+        native = window.open.bind(window);
+        nativeOpenRef.current = native;
+      }
+      if (native && windowOpenIsAssignable()) {
+        window.open = (url, ...rest) => {
+          if (handleIntent(url)) return null;
+          return native(url, ...rest);
+        };
+        patched = true;
+      }
+    } catch {
+      patched = false;
+    }
+
+    return () => {
+      if (!patched || !native) return;
+      try { window.open = native; }
+      catch { /* locked after install — leave the wrapper in place */ }
     };
-    return () => { window.open = native; };
   }, [handleIntent]);
 
   // The hand-off, also wired to the confirmation screen's fallback button for

@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useWhatsAppLead } from '@/context/WhatsAppLeadContext';
 import projects from '@/data/projects';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,10 @@ const ROI_PCT      = 0.15;
 
 // ── Breakdown Modal ────────────────────────────────────────────────────────
 const BreakdownModal = ({ isOpen, onClose, data }) => {
+  // The provider's window.open patch cannot install when a popup blocker
+  // freezes the property; going through the provider keeps the lead form in
+  // front of WhatsApp either way.
+  const { openLeadForm } = useWhatsAppLead();
   if (!data) return null;
   const { totalCost, booking, remaining, emi, project, sqyd, bookingPctDisplay, emiMonths } = data;
 
@@ -114,7 +119,7 @@ const BreakdownModal = ({ isOpen, onClose, data }) => {
             className="w-full bg-[#0F3A5F] hover:bg-[#1a4d7a] text-white"
             onClick={() => {
               onClose();
-              window.open(`https://wa.me/918076146988?text=Hi%2C%20I%27m%20interested%20in%20a%20${sqyd}%20sq%20yd%20plot%20at%20${encodeURIComponent(project)}.%20Total%3A%20%E2%82%B9${fmt(totalCost)}`, '_blank');
+              openLeadForm(`https://wa.me/918076146988?text=Hi%2C%20I%27m%20interested%20in%20a%20${sqyd}%20sq%20yd%20plot%20at%20${encodeURIComponent(project)}.%20Total%3A%20%E2%82%B9${fmt(totalCost)}`);
             }}
           >
             Book Now on WhatsApp
@@ -127,6 +132,10 @@ const BreakdownModal = ({ isOpen, onClose, data }) => {
 
 // ── Main EMI Calculator ────────────────────────────────────────────────────
 const EMICalculator = ({ defaultProjectId }) => {
+  // The provider's window.open patch cannot install when a popup blocker
+  // freezes the property; going through the provider keeps the lead form in
+  // front of WhatsApp either way.
+  const { openLeadForm } = useWhatsAppLead();
   const [selectedProjectId, setSelectedProjectId] = useState(
     defaultProjectId || projects[0].id
   );
@@ -280,7 +289,7 @@ const EMICalculator = ({ defaultProjectId }) => {
             </Button>
             <Button
               className="flex-1 gap-2 bg-gradient-to-r from-[#D4AF37] to-[#B8941E] hover:from-[#B8941E] hover:to-[#96760F] text-black font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5"
-              onClick={() => window.open(`https://wa.me/918076146988?text=Hi%2C%20I%27m%20interested%20in%20${sqyd}%20sq%20yd%20plot%20at%20${encodeURIComponent(selectedProject.name)}.%20Total%3A%20%E2%82%B9${fmt(calc.totalCost)}`, '_blank')}
+              onClick={() => openLeadForm(`https://wa.me/918076146988?text=Hi%2C%20I%27m%20interested%20in%20${sqyd}%20sq%20yd%20plot%20at%20${encodeURIComponent(selectedProject.name)}.%20Total%3A%20%E2%82%B9${fmt(calc.totalCost)}`)}
             >
               ✨ Book Now
             </Button>

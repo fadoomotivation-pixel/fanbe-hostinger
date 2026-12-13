@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useWhatsAppLead } from '@/context/WhatsAppLeadContext';
 import { Helmet } from 'react-helmet';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -207,6 +208,10 @@ const Counter = ({ end, duration = 2 }) => {
 };
 
 const HomePage = ({ onBookSiteVisit }) => {
+  // The provider's window.open patch cannot install when a popup blocker
+  // freezes the property; going through the provider keeps the lead form in
+  // front of WhatsApp either way.
+  const { openLeadForm } = useWhatsAppLead();
   const { toast } = useToast();
   const { getWhatsAppLink } = useWhatsApp();
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -276,7 +281,7 @@ const HomePage = ({ onBookSiteVisit }) => {
                   className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center">
                   {currentSlideData.cta ? (
                     <Button size="lg" className="w-full sm:w-auto bg-[#D4AF37] hover:bg-[#B8941E] text-black font-bold text-base md:text-lg px-6 md:px-8 py-5 md:py-6 shadow-xl"
-                      onClick={() => window.open('https://wa.me/918076146988?text=मैं%20चैनल%20पार्टनर%20बनने%20में%20रुचि%20रखता%20हूं', '_blank')}>
+                      onClick={() => openLeadForm('https://wa.me/918076146988?text=मैं%20चैनल%20पार्टनर%20बनने%20में%20रुचि%20रखता%20हूं')}>
                       {CtaIcon && <CtaIcon className="mr-2" />}
                       {currentSlideData.cta.text}
                     </Button>
@@ -289,7 +294,7 @@ const HomePage = ({ onBookSiteVisit }) => {
                   )}
                   <Button size="lg" variant="outline"
                     className="w-full sm:w-auto border-2 border-white text-white hover:bg-white hover:text-[#0F3A5F] text-base md:text-lg px-6 md:px-8 py-5 md:py-6"
-                    onClick={() => window.open('https://wa.me/918076146988', '_blank')}>
+                    onClick={() => openLeadForm('https://wa.me/918076146988')}>
                     <Phone className="mr-2" /> Contact Us
                   </Button>
                 </motion.div>
@@ -430,7 +435,7 @@ const HomePage = ({ onBookSiteVisit }) => {
               <p className="text-xl text-gray-600 max-w-2xl mx-auto">Choose from our popular plot sizes that fit your monthly budget perfectly</p>
             </motion.div>
           </div>
-          <PresetPlotCards onSelectPlot={() => window.open('https://wa.me/918076146988?text=I%20am%20interested%20in%20a%20plot', '_blank')} />
+          <PresetPlotCards onSelectPlot={() => openLeadForm('https://wa.me/918076146988?text=I%20am%20interested%20in%20a%20plot')} />
         </div>
       </section>
 
@@ -442,7 +447,7 @@ const HomePage = ({ onBookSiteVisit }) => {
             <p className="text-xl mb-8 text-gray-200">Get instant answers to all your property queries</p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Button size="lg" className="bg-[#25D366] hover:bg-[#1da851] text-white font-bold text-lg px-8 py-6 shadow-xl"
-                onClick={() => window.open('https://wa.me/918076146988', '_blank')}>
+                onClick={() => openLeadForm('https://wa.me/918076146988')}>
                 <MessageCircle className="mr-2" /> Chat on WhatsApp
               </Button>
               <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-[#0F3A5F] text-lg px-8 py-6"

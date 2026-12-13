@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useWhatsAppLead } from '@/context/WhatsAppLeadContext';
 import EMICalculator from './EMICalculator';
 import { Button } from '@/components/ui/button';
 import { Phone, MessageCircle } from 'lucide-react';
@@ -8,8 +9,12 @@ const EMICalculatorSection = ({ onBookSiteVisit }) => {
   const [selectedSize, setSelectedSize] = useState(50);
   const [selectedTenure, setSelectedTenure] = useState(60);
 
+  // Through the provider, not window.open. The provider's window.open patch
+  // cannot install when a popup blocker freezes the property, and a bare
+  // window.open would then sail past the lead form.
+  const { openLeadForm } = useWhatsAppLead();
   const openWhatsApp = () => {
-    window.open('https://wa.me/918076146988?text=I%20am%20interested%20in%20plotting%20options', '_blank');
+    openLeadForm('https://wa.me/918076146988?text=I%20am%20interested%20in%20plotting%20options');
   };
 
   return (
